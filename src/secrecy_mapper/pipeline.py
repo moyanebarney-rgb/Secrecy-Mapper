@@ -51,18 +51,21 @@ def run_pipeline(
     metrics.to_csv(
         evidence_dir / "node_metrics.csv",
         index=False,
+        lineterminator="\n",
     )
 
     with open(
         evidence_dir / "components.json",
         "w",
         encoding="utf-8",
+        newline="\n",
     ) as file:
         json.dump(
             components,
             file,
             indent=4,
         )
+        file.write("\n")
 
     print("Secrecy Mapper pipeline completed.")
     print(f"Entities: {graph.number_of_nodes()}")

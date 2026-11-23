@@ -69,6 +69,12 @@ def test_pipeline_generates_expected_outputs(tmp_path: Path):
 
     assert generated_components == reference_components
 
+    for name in ("node_metrics.csv", "components.json"):
+        generated_bytes = (output_dir / name).read_bytes()
+        reference_bytes = (reference_dir / name).read_bytes()
+
+        assert generated_bytes == reference_bytes
+
     # Verify expected network structure.
     assert len(generated_metrics) == 7
     assert len(generated_components) == 2
@@ -81,3 +87,23 @@ def test_pipeline_generates_expected_outputs(tmp_path: Path):
     assert intermediary["in_degree"] == 2
     assert intermediary["out_degree"] == 2
     assert intermediary["total_degree"] == 4 
+
+
+def test_evidence_files_end_with_exactly_one_newline(tmp_path: Path):
+    source_root = Path(__file__).resolve().parents[1]
+    project_root = tmp_path / "secrecy_mapper_format_test"
+
+    data_dir = project_root / "data" / "synthetic"
+    data_dir.mkdir(parents=True)
+
+    for name in ("entities.csv", "relationships.csv"):
+        shutil.copy(source_root / "data" / "synthetic" / name, data_dir / name)
+
+    run_pipeline(project_root)
+
+    output_dir = project_root / "evidence" / "network"
+    for name in ("node_metrics.csv", "components.json"):
+        raw = (output_dir / name).read_bytes()
+        assert raw.endswith(b"\n")
+        assert not raw.endswith(b"\n\n")
+        assert b"\r" not in raw

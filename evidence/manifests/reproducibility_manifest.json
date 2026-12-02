@@ -1,11 +1,11 @@
 {
   "project": "Secrecy Mapper",
-  "manifest_version": "1.0",
-  "generated_at_utc": "2026-11-23T08:26:37.198195+00:00",
+  "manifest_version": "1.1",
+  "generated_at_utc": "2026-12-02T10:19:46.332787+00:00",
   "repository": {
     "branch": "main",
     "working_tree_clean_before_manifest": true,
-    "tested_commit": "af1194d95b3ca3ab9162e7dfcfa157a3fed414b0"
+    "tested_commit": "0acc92262250236576a4b52a2cffdd215455f363"
   },
   "environment": {
     "python_version": "3.13.18",
@@ -18,19 +18,22 @@
       "PyYAML": "6.0.3",
       "pytest": "8.4.2",
       "pytest-cov": "7.1.0",
-      "coverage": "7.17.4",
+      "coverage": "7.18.0",
       "ruff": "0.17.6"
     }
   },
   "verification": {
-    "coverage_percent": 96.4,
+    "coverage_percent": 97.6,
     "ruff": "passed",
     "test_isolation": "passed",
+    "test_isolation_scope": "Pipeline tests use pytest temporary project directories.",
     "evidence_integrity": "passed",
     "deterministic_generation": true,
+    "invalid_relationship_failure_preservation": "passed",
+    "failure_preservation_scope": "For invalid relationship input, an existing node_metrics.csv remained byte-identical and no analytical files were generated when no prior analytical files existed. The evidence directory was created before validation failed. This does not establish general atomicity or crash recovery.",
     "test_results": {
-      "total": 12,
-      "passed": 12,
+      "total": 36,
+      "passed": 36,
       "failed": 0,
       "errors": 0,
       "skipped": 0
@@ -47,11 +50,14 @@
     },
     "source_files": {
       "scripts/generate.py": "d593b715ad736c683dfc696b0b5677f2f5857894d0c2d13c642e8a07e53484b4",
+      "src/secrecy_mapper/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "src/secrecy_mapper/evidence.py": "cbe76098de99c537c07cab8278680a7a0bf8c8328deb854cf719c9ac87053294",
       "src/secrecy_mapper/graph.py": "4980a7baf3b9c50b37d2377219baf16bf73fc7426c0072a61112104bbd86108e",
       "src/secrecy_mapper/metrics.py": "368a5da0f5f85f21237260410928a9a103892297b205178326823e1fe2182c52",
       "src/secrecy_mapper/models.py": "efa9bc767da58f8022122aff38fdd10b9a1b4c837c9819fec17dc9d4b898615d",
       "src/secrecy_mapper/pipeline.py": "b694d5948ae2f49397315a3a06f6e071f9602166d5b455f104ad1e884edcd597",
       "src/secrecy_mapper/validation.py": "ac8d504944051e419e9fbf48cb06ede519265d139819e166d5ddab62ef731f70",
+      "tests/test_evidence.py": "82338d94cedde818b04544161c01bf48fe4e8d145fe8cd6b28d6961e4d7b602b",
       "tests/test_graph.py": "28aab33a50b6045486d28049bcb3af221faf294db68cd5e63f1a919f2814e084",
       "tests/test_pipeline.py": "e75f2204c1c513cf2a5421f33d5fa22c5e9c3ca7aa07487a97384c45f1fcec95",
       "tests/test_validation.py": "3a40189c9adfef7957702a7c6f33d31e281b8b90cdd98bd3561136871c40b433",
